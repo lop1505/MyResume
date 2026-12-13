@@ -1,291 +1,211 @@
-(function () {
-  const root = document.getElementById('cfg-mini-configurator');
-  if (!root) return;
-  const openBtn = document.getElementById('cfg-open-btn');
+// Both pages mount the same controls, model and drawing. The feature tree
+// uses the same selection logic, with disclosure buttons around its groups.
+window.mountProductLab = function ({id, host, product, model, title, groups, rule, thumbnail}) {
+  const panel = document.getElementById(host);
+  const opener = document.getElementById(id + '-open-btn');
+  const tree = product === 'espresso';
+  const heading = opener ? 'h2' : 'h1';
+  const find = selector => panel.querySelector(selector);
+  const t = pair => pair[document.documentElement.lang === 'en' ? 1 : 0];
+  const label = ([de,en]) => `<span data-de="${de}" data-en="${en}">${de}</span>`;
+  const defaults = Object.fromEntries(groups.map(group => [group.key, Object.keys(group.options)[0]]));
+  const options = Object.assign({}, ...groups.map(group => group.options));
+  const state = {...defaults};
+  const locked = () => state[rule.driver] !== rule.requires;
+  const disclosure = (name, content) => `<button type="button" class="branch" id="${id}-${name}"
+    aria-controls="${id}-${name}-items" aria-expanded="true">${content}</button>`;
+  const controls = groups.map(({key, name, options}) => {
+    const groupLabel = tree ? disclosure(key, label(name) + '<small></small>') :
+      `<p id="${id}-${key}">${label(name)}</p>`;
+    return `<div class="feature">${groupLabel}
+      <div class="choices" id="${id}-${key}-items" role="group" aria-labelledby="${id}-${key}">
+        ${Object.entries(options).map(([value, name]) =>
+          `<button type="button" class="choice" data-key="${key}" data-value="${value}"
+            ${value === rule.target ? `aria-describedby="${id}-rule"` : ''}>${label(name)}<small></small></button>`
+        ).join('')}
+      </div>
+    </div>`;
+  }).join('');
 
-  const i18n = {
-    de: {
-      messages: {
-        remoteAutomotive: 'Remote + Automotive ist gesperrt: die meisten OEMs lassen das nicht zu.',
-        automotiveRemote: 'Automotive + Remote ist gesperrt: bitte Hybrid oder Vor Ort wählen.',
-        juniorProjectLead: 'Junior + Projektleiter ist gesperrt.',
-        veteranDoors: 'Easter Egg aktiv: Veteran erzwingt Türen & Tore.',
-        cpqWithoutVc: 'CPQ ohne VC funktioniert, aber der Consultant wird unrund.'
-      },
-      openLabel: 'Mini-Konfigurator öffnen',
-      closeLabel: 'Mini-Konfigurator schließen',
-      locale: 'de-DE'
-    },
-    en: {
-      messages: {
-        remoteAutomotive: "Remote + Automotive is locked: most OEMs don't allow this.",
-        automotiveRemote: 'Automotive + Remote is locked: please choose hybrid or on-site.',
-        juniorProjectLead: 'Junior + Project Lead is locked.',
-        veteranDoors: 'Easter egg active: Veteran enforces Doors & Gates.',
-        cpqWithoutVc: 'CPQ without VC works, but the consultant becomes unstable.'
-      },
-      openLabel: 'Open Mini Configurator',
-      closeLabel: 'Close Mini Configurator',
-      locale: 'en-GB'
-    }
-  };
+  panel.innerHTML = `
+    <div class="lab-heading">
+      <div><p class="eyebrow">${label(['Fiktives Beispielmodell','Fictional example model'])} · ${model}</p>
+        <${heading} id="${id}-title">${label(title)}</${heading}></div>
+      ${opener ? `<button type="button" class="close-panel">${label(['Schließen','Close'])} ×</button>` : ''}
+    </div>
+    <div class="lab-body">
+      <div class="preview" role="group">
+        <div class="product-view">${window.productArt(product, id)}</div>
+      </div>
+      <div class="settings">
+        ${tree ? `${disclosure('root', 'Riva · ' + label(['Siebträger','Espresso machine']))}
+          <div class="branches" id="tree-root-items" role="group" aria-labelledby="tree-root">${controls}</div>` : controls}
+        <p class="model-rule" id="${id}-rule"><strong>${label(['Modellregel','Model rule'])}</strong> ${label(rule.text)}</p>
+        <div class="lab-result">
+          <div role="status" aria-atomic="true">
+            <strong>${label(['Ergebnis','Result'])}</strong>
+            <p id="${id}-summary"></p>
+            <p class="feedback"></p>
+          </div>
+          <button type="button" id="${id}-reset">${label(['Zurücksetzen','Reset'])}</button>
+        </div>
+      </div>
+    </div>`;
 
-  const els = {
-    domainChecks: Array.from(root.querySelectorAll('input[name="cfg-domain"]')),
-    level: document.getElementById('cfg-level'),
-    industry: document.getElementById('cfg-industry'),
-    role: document.getElementById('cfg-role'),
-    location: document.getElementById('cfg-location'),
-    humor: document.getElementById('cfg-humor'),
-    coffee: document.getElementById('cfg-coffee'),
-    score: document.getElementById('cfg-score'),
-    meter: document.getElementById('cfg-meter'),
-    rate: document.getElementById('cfg-rate'),
-    messages: document.getElementById('cfg-messages'),
-    reveal: document.getElementById('cfg-reveal'),
-    reset: document.getElementById('cfg-reset')
-  };
-
-  const baseRateByLevel = {
-    '': 950,
-    Junior: 950,
-    Senior: 1250,
-    Lead: 1450,
-    Veteran: 1600
-  };
-
-  const roleDelta = {
-    '': 0,
-    'Business Consultant': 80,
-    'Technical Consultant': 70,
-    'Product Owner': 120,
-    Projektleiter: 140
-  };
-
-  function getLang() {
-    return document.documentElement.lang === 'en' ? 'en' : 'de';
-  }
-
-  function t() {
-    return i18n[getLang()];
-  }
-
-  function getDomains() {
-    return els.domainChecks.filter((c) => c.checked).map((c) => c.value);
-  }
-
-  function formatRate(value) {
-    return new Intl.NumberFormat(t().locale, {
-      style: 'currency',
-      currency: 'EUR',
-      maximumFractionDigits: 0
-    }).format(value);
-  }
-
-  function enforceConstraints() {
-    const level = els.level.value;
-    const industry = els.industry.value;
-    const location = els.location.value;
-    const role = els.role.value;
-
-    const messages = [];
-
-    const automotiveOption = els.industry.querySelector('option[value="Automotive"]');
-    const remoteOption = els.location.querySelector('option[value="Remote"]');
-    const projectLeadOption = els.role.querySelector('option[value="Projektleiter"]');
-    const doorsOption = els.industry.querySelector('option[value="TuerenTore"]');
-
-    if (automotiveOption) automotiveOption.disabled = false;
-    if (remoteOption) remoteOption.disabled = false;
-    if (projectLeadOption) projectLeadOption.disabled = false;
-    if (doorsOption) doorsOption.disabled = false;
-
-    if (location === 'Remote') {
-      if (automotiveOption) automotiveOption.disabled = true;
-      if (industry === 'Automotive') {
-        els.industry.value = '';
-      }
-      messages.push({
-        type: 'lock',
-        text: t().messages.remoteAutomotive
-      });
-    }
-
-    if (industry === 'Automotive') {
-      if (remoteOption) remoteOption.disabled = true;
-      if (location === 'Remote') {
-        els.location.value = '';
-      }
-      messages.push({
-        type: 'lock',
-        text: t().messages.automotiveRemote
-      });
-    }
-
-    if (level === 'Junior') {
-      if (projectLeadOption) projectLeadOption.disabled = true;
-      if (role === 'Projektleiter') {
-        els.role.value = '';
-      }
-      messages.push({ type: 'lock', text: t().messages.juniorProjectLead });
-    }
-
-    if (level === 'Veteran') {
-      if (doorsOption) doorsOption.disabled = false;
-      if (els.industry.value !== 'TuerenTore') {
-        els.industry.value = 'TuerenTore';
-      }
-      messages.push({ type: 'lock', text: t().messages.veteranDoors });
-    }
-
-    const domains = getDomains();
-    if (domains.includes('SAP CPQ') && !domains.includes('SAP VC')) {
-      messages.push({
-        type: 'warn',
-        text: t().messages.cpqWithoutVc
-      });
-    }
-
-    return messages;
-  }
-
-  function computeRate(level, role) {
-    let rate = (baseRateByLevel[level] || 950) + (roleDelta[role] || 0);
-    if (level === 'Lead' || level === 'Veteran') {
-      rate += 120;
-    }
-    return rate;
-  }
-
-  function computeScore(messages) {
-    const domains = getDomains();
-    const complete = [
-      domains.length > 0,
-      !!els.level.value,
-      !!els.industry.value,
-      !!els.role.value,
-      !!els.location.value,
-      !!els.humor.value,
-      !!els.coffee.value
-    ];
-
-    const completedCount = complete.filter(Boolean).length;
-    let score = Math.round((completedCount / 7) * 70);
-
-    if (domains.includes('SAP VC')) score += 8;
-    if (domains.includes('SAP CPQ')) score += 8;
-    if (domains.includes('SAP VC') && domains.includes('SAP CPQ')) score += 4;
-
-    if (
-      els.level.value === 'Senior' ||
-      els.level.value === 'Lead' ||
-      els.level.value === 'Veteran'
-    ) {
-      score += 4;
-    }
-    if (els.role.value === 'Business Consultant') score += 4;
-    if (
-      els.location.value === 'Hybrid' ||
-      els.location.value === 'Vor Ort (Umkreis Soest)'
-    ) {
-      score += 2;
-    }
-
-    const hasWarning = messages.some((m) => m.type === 'warn');
-    if (hasWarning) score -= 6;
-
-    if (score > 100) score = 100;
-    if (score < 0) score = 0;
-    return score;
-  }
-
-  function renderMessages(items) {
-    els.messages.innerHTML = '';
-    if (!items.length) {
-      return;
-    }
-
-    items.forEach((m) => {
-      const li = document.createElement('li');
-      li.className = m.type === 'warn' ? 'cfg-warn' : 'cfg-lock';
-      li.textContent = m.text;
-      els.messages.appendChild(li);
-    });
-  }
-
-  function update() {
-    const messages = enforceConstraints();
-    const score = computeScore(messages);
-    const rate = computeRate(els.level.value, els.role.value);
-
-    els.score.textContent = score + '%';
-    els.meter.style.width = score + '%';
-    els.rate.textContent = formatRate(rate);
-    renderMessages(messages);
-
-    if (score >= 75) {
-      els.reveal.style.display = 'block';
-    } else {
-      els.reveal.style.display = 'none';
-    }
-  }
-
-  function resetAll() {
-    els.domainChecks.forEach((c) => {
-      c.checked = false;
-    });
-    els.level.value = '';
-    els.industry.value = '';
-    els.role.value = '';
-    els.location.value = '';
-    els.humor.value = '';
-    els.coffee.value = '';
-    update();
-  }
-
-  [
-    ...els.domainChecks,
-    els.level,
-    els.industry,
-    els.role,
-    els.location,
-    els.humor,
-    els.coffee
-  ].forEach((el) => {
-    el.addEventListener('change', update);
+  const choices = [...panel.querySelectorAll('.choice')];
+  const branches = [...panel.querySelectorAll('.branch')];
+  const preview = find('.preview');
+  const resetMotion = window.bindIllustrationMotion(find('.product-view'), () => {
+    if (!tree) return 'printer';
+    return state.wand === 'plain' ? 'brew' : 'steam';
   });
+  const parts = [...preview.querySelectorAll('[data-show]')];
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let feedback = rule.blocked;
+  const connection = rule.connect?.({find, options, rule, t, reduced});
 
-  els.reset.addEventListener('click', resetAll);
+  function render(changed = false) {
+    const values = Object.values(state);
+    const summary = values.map(value => t(options[value])).join(' · ');
+    const blocked = locked();
+    for (const choice of choices) {
+      const {key, value} = choice.dataset;
+      const selected = state[key] === value;
+      const dependent = value === rule.target;
+      choice.setAttribute('aria-pressed', String(selected));
+      choice.setAttribute('aria-disabled', String(dependent && blocked));
+      choice.querySelector('small').textContent = dependent && !selected
+        ? t(blocked ? ['Gesperrt','Locked'] : ['Verfügbar','Available']) : '';
+    }
+    if (tree) {
+      for (const {key} of groups) {
+        find('#tree-' + key + ' small').textContent = t(options[state[key]]);
+      }
+      connection.update(state, blocked, feedback === rule.replaced);
+    }
+    preview.setAttribute('aria-label', model + ' · ' + summary);
+    for (const part of parts) {
+      const visible = values.includes(part.dataset.show);
+      const wasHidden = part.getAttribute('display') === 'none';
+      part.setAttribute('display', visible ? 'inline' : 'none');
+      // Keep exported SVGs consistent in viewers that ignore display on groups.
+      part.setAttribute('opacity', visible ? '1' : '0');
+      if (changed && visible && wasHidden && !reduced.matches) {
+        part.animate?.([{opacity: .18}, {opacity: 1}], {duration: 230, easing: 'ease-out'});
+      }
+    }
+    if (changed) resetMotion();
+    // Removals (for instance the steam wand) should also give brief feedback.
+    if (changed && !reduced.matches) {
+      preview.animate?.([{borderColor: 'var(--accent)'}, {borderColor: 'var(--edge)'}], {duration: 340});
+    }
+    find('#' + id + '-summary').textContent = summary;
+    find('.feedback').textContent = t(feedback);
+  }
 
-  if (openBtn) {
-    openBtn.addEventListener('click', function () {
-      const isCollapsed = root.classList.contains('cfg-collapsed');
-
-      if (isCollapsed) {
-        root.classList.remove('cfg-collapsed');
-        root.setAttribute('aria-hidden', 'false');
-        openBtn.setAttribute('aria-expanded', 'true');
-        openBtn.textContent = t().closeLabel;
-        root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  for (const button of choices) {
+    button.addEventListener('click', () => {
+      const {key, value} = button.dataset;
+      if (value === rule.target && locked()) {
+        feedback = rule.blocked;
+        render();
+        return;
+      }
+      if (state[key] === value) return;
+      state[key] = value;
+      // Resolve the dependent group before updating any visible or spoken output.
+      if (locked() && state[rule.group] === rule.target) {
+        state[rule.group] = defaults[rule.group];
+        feedback = rule.replaced;
       } else {
-        root.classList.add('cfg-collapsed');
-        root.setAttribute('aria-hidden', 'true');
-        openBtn.setAttribute('aria-expanded', 'false');
-        openBtn.textContent = t().openLabel;
+        feedback = locked() ? rule.blocked : rule.available;
       }
+      render(true);
     });
   }
 
-  document.addEventListener('resume:lang-change', function () {
-    if (!openBtn) {
-      update();
-      return;
+  // Reverse tabbing can place focus beneath the sticky drawing on a small screen.
+  find('.settings').addEventListener('focusin', event => {
+    const button = event.target;
+    if (!button.matches(':focus-visible')) return;
+    const image = preview.getBoundingClientRect();
+    const box = button.getBoundingClientRect();
+    if (image.height && box.left < image.right && box.top < image.bottom + 5) {
+      button.scrollIntoView({block:'center'});
     }
-
-    const isOpen = !root.classList.contains('cfg-collapsed');
-    openBtn.textContent = isOpen ? t().closeLabel : t().openLabel;
-    update();
   });
 
-  update();
-})();
+  function expand(button, open) {
+    button.setAttribute('aria-expanded', String(open));
+    document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+    connection?.markEndpoints();
+  }
+  branches.forEach(button => button.addEventListener('click', () =>
+    expand(button, button.getAttribute('aria-expanded') !== 'true')));
+  find('#' + id + '-reset').addEventListener('click', () => {
+    Object.assign(state, defaults);
+    branches.forEach(button => expand(button, true));
+    feedback = ['Auswahl zurückgesetzt. ', 'Selection reset. '].map((s, i) => s + rule.blocked[i]);
+    render(true);
+  });
+
+  if (opener) {
+    const mini = opener.querySelector('.product-mini');
+    mini.innerHTML = window.productArt(product, id + '-mini');
+    mini.querySelectorAll('[data-show]').forEach(part => {
+      if (!thumbnail.includes(part.dataset.show)) part.remove();
+    });
+    function close() {
+      resetMotion();
+      panel.hidden = true;
+      opener.setAttribute('aria-expanded', 'false');
+      opener.focus();
+    }
+    opener.addEventListener('click', () => {
+      if (!panel.hidden) return close();
+      panel.hidden = false;
+      opener.setAttribute('aria-expanded', 'true');
+      (branches[0] || choices[0]).focus({preventScroll:true});
+      panel.scrollIntoView({block:'start'});
+    });
+    panel.addEventListener('keydown', event => {
+      if (event.key === 'Escape') close();
+    });
+    find('.close-panel').addEventListener('click', close);
+  }
+  document.addEventListener('resume:lang-change', () => render());
+  render();
+};
+
+window.mountProductLab({
+  id: 'cfg', host: 'cfg-mini-configurator', product: 'printer', model: 'Fold 03',
+  title: ['3D-Drucker konfigurieren', 'Configure a 3D printer'],
+  thumbnail: ['closed','multi','filter','xl'],
+  groups: [
+    {key:'frame', name:['Bauform','Frame'], options:{
+      open:['Offen','Open'], closed:['Geschlossen','Enclosed']
+    }},
+    {key:'feed', name:['Filamentzufuhr','Filament feed'], options:{
+      single:['Einfarbig','Single colour'], dual:['Zweifarbig','Two colours'], multi:['Mehrfarbig','Multicolour']
+    }},
+    {key:'module', name:['Zusatzmodul','Add-on module'], options:{
+      bare:['Ohne Modul','No module'], filter:['Luftfilter','Air filter']
+    }},
+    {key:'bed', name:['Druckbettgröße','Print bed size'], options:{
+      standard:['Standard','Standard'], xl:['XL','XL']
+    }}
+  ],
+  rule: {
+    driver:'frame', requires:'closed', group:'module', target:'filter',
+    text:['Beim Fold 03 sitzt der Luftfilter in der Seitenwand. Wählen Sie „Geschlossen“, um ihn einzubauen.',
+      'The Fold 03 air filter mounts on the side panel. Choose “Enclosed” to fit it.'],
+    blocked:['Luftfilter gesperrt. Die Seitenwand fehlt.', 'Air filter locked. No side panel fitted.'],
+    available:['Luftfilter freigegeben. Die Seitenwand ist montiert.', 'Air filter unlocked. The side panel is fitted.'],
+    replaced:['Luftfilter mit der Seitenwand entfernt und gesperrt.', 'Air filter removed with the side panel and locked.']
+  }
+});
+
+const resumeLink = document.getElementById('resume-link');
+if (resumeLink) document.addEventListener('resume:lang-change', () => {
+  resumeLink.href = './index.html?lang=' + document.documentElement.lang;
+});

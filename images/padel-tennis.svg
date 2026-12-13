@@ -1,29 +1,122 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
-  <title id="title">Padel Tennis</title>
-  <desc id="desc">Stilisiertes Padel-Schlaeger-und-Ball-Icon</desc>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 320 260" role="img" aria-labelledby="title">
+  <title id="title">Padel-Smash mit gelochtem Schläger und Ball</title>
   <defs>
-    <linearGradient id="handle" x1="0" x2="1" y1="0" y2="1">
-      <stop offset="0" stop-color="#8a5425"/>
-      <stop offset="1" stop-color="#c07b3a"/>
+    <radialGradient id="studio" cx=".62" cy=".5" r=".72">
+      <stop stop-color="#6b4b37"/><stop offset=".6" stop-color="#2a2a2e"/><stop offset="1" stop-color="#111114"/>
+    </radialGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fff5c3"/><stop offset=".22" stop-color="#ffbf65" stop-opacity=".92"/>
+      <stop offset=".56" stop-color="#e87b26" stop-opacity=".38"/><stop offset="1" stop-color="#c07b3a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flight" x1="0" x2="1" y1=".15" y2=".75">
+      <stop stop-color="#d9954f" stop-opacity="0"/><stop offset=".55" stop-color="#c07b3a"/>
+      <stop offset=".8" stop-color="#ffb452"/><stop offset="1" stop-color="#fff5d5"/>
     </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="#faf8f4"/>
-  <g transform="rotate(-18 30 28)">
-    <path d="M19 11c-7.2 0-13 5.8-13 13s5.8 13 13 13h4l5 16c.6 1.8 2.5 2.8 4.3 2.2l2.8-.9c1.8-.6 2.8-2.5 2.2-4.3l-5.1-16.3c4.1-2.4 6.8-6.8 6.8-11.8 0-7.2-5.8-13-13-13H19z" fill="url(#handle)"/>
-    <circle cx="22.5" cy="24" r="10.5" fill="#2a2a2e"/>
-    <g fill="#faf8f4">
-      <circle cx="18.5" cy="20" r="1.5"/>
-      <circle cx="23" cy="19" r="1.5"/>
-      <circle cx="27.5" cy="20.5" r="1.5"/>
-      <circle cx="17" cy="24.5" r="1.5"/>
-      <circle cx="21.5" cy="24" r="1.5"/>
-      <circle cx="26" cy="24.5" r="1.5"/>
-      <circle cx="19" cy="29" r="1.5"/>
-      <circle cx="23.5" cy="29" r="1.5"/>
-      <circle cx="28" cy="28" r="1.5"/>
+    <linearGradient id="rim" x2=".95" y2=".4">
+      <stop stop-color="#a44b22"/><stop offset=".17" stop-color="#ffe2a1"/><stop offset=".36" stop-color="#c07b3a"/>
+      <stop offset=".57" stop-color="#713618"/><stop offset=".79" stop-color="#faab51"/><stop offset="1" stop-color="#fff1bc"/>
+    </linearGradient>
+    <linearGradient id="wall" x2=".9" y2=".25">
+      <stop stop-color="#161619"/><stop offset=".34" stop-color="#91877c"/><stop offset=".52" stop-color="#38363a"/>
+      <stop offset=".85" stop-color="#0e0e0f"/><stop offset="1" stop-color="#716a64"/>
+    </linearGradient>
+    <linearGradient id="carbon" x2=".82" y2=".61">
+      <stop stop-color="#514f50"/><stop offset=".29" stop-color="#222225"/><stop offset=".49" stop-color="#434348"/>
+      <stop offset=".77" stop-color="#232326"/><stop offset="1" stop-color="#111114"/>
+    </linearGradient>
+    <linearGradient id="wrap">
+      <stop stop-color="#a7937e"/><stop offset=".26" stop-color="#fffdf3"/><stop offset=".6" stop-color="#ede7dc"/>
+      <stop offset=".86" stop-color="#a69e96"/><stop offset="1" stop-color="#4f4946"/>
+    </linearGradient>
+    <radialGradient id="felt" cx=".32" cy=".23" r=".78">
+      <stop stop-color="#fffcda"/><stop offset=".46" stop-color="#ffdc79"/><stop offset=".8" stop-color="#efa74b"/><stop offset="1" stop-color="#a05420"/>
+    </radialGradient>
+    <pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-15)">
+      <path d="M0 0h4v4H0ZM4 4h4v4H4Z" fill="#ddd7d1" opacity=".075"/>
+    </pattern>
+    <path id="frame" fill-rule="evenodd" d="M-12 106C-16 82-66 63-66-12C-66-51-41-77 0-77C41-77 66-51 66-12C66 63 16 82 12 106ZM-23 65Q0 77 23 65L0 94Z"/>
+    <path id="face" d="M-56-9Q-57-67 0-67Q57-67 56-9C55 35 26 61 0 61S-55 35-56-9Z"/>
+    <g id="hole">
+      <circle r="6.2" fill="#aaa59c"/><circle cy="-.7" r="6.1" fill="#09090b"/>
+      <circle cx="1" cy="-.9" r="4.3" fill="#958577"/>
+      <path d="M-2-4Q2-7 5-2Q3-4-2-2Z" fill="#dfb17a"/>
     </g>
+    <g id="row">
+      <use xlink:href="#hole" x="-34"/><use xlink:href="#hole" x="-17"/>
+      <use xlink:href="#hole"/><use xlink:href="#hole" x="17"/><use xlink:href="#hole" x="34"/>
+    </g>
+    <g id="wide">
+      <use xlink:href="#hole" x="-42.5"/><use xlink:href="#hole" x="-25.5"/><use xlink:href="#hole" x="-8.5"/>
+      <use xlink:href="#hole" x="8.5"/><use xlink:href="#hole" x="25.5"/><use xlink:href="#hole" x="42.5"/>
+    </g>
+    <path id="seam" d="M-27-20C-4-21 7 11 1 32M4-33C-1-12 23 8 33 4"/>
+    <path id="spark" d="M0-12 2-2 9 0 2 2 0 12-2 2-9 0-2-2Z"/>
+  </defs>
+  <rect width="320" height="260" fill="url(#studio)"/>
+  <!-- Racket sweep behind the grip and solid face. -->
+  <g fill="url(#flight)">
+    <path d="M4 175Q46 20 189 14Q67 27 4 175Z"/>
+    <path d="M5 213Q84 48 216 29L190 82Q78 88 5 213Z" opacity=".46"/>
+    <path d="M22 135Q77 24 231 22Q120 28 22 135Z"/>
+    <path d="M31 170Q78 67 179 56L169 78Q85 80 31 170Z"/>
   </g>
-  <circle cx="47" cy="18" r="6" fill="#c07b3a"/>
-  <path d="M43.5 18h7" stroke="#faf8f4" stroke-width="1.5" stroke-linecap="round"/>
-  <path d="M47 14.5v7" stroke="#faf8f4" stroke-width="1.5" stroke-linecap="round"/>
+  <g fill="none" stroke="#d9954f" stroke-linecap="round">
+    <path d="M24 153Q62 41 181 22M84 26Q36 56 18 98M64 150Q100 77 174 72" opacity=".7"/>
+    <path d="M39 121Q77 56 138 41M92 93L65 118M65 72l21-18" stroke-width="2.5"/>
+  </g>
+  <circle cx="200" cy="106" r="125" fill="url(#glow)"/>
+  <g transform="translate(176 93) rotate(46)">
+    <!-- Wrist cord and overlapped ivory grip tape. -->
+    <path d="M-3 169C-2 198 47 188 42 160C37 138 7 183 6 172" fill="none" stroke="#111114" stroke-width="6"/>
+    <path d="M-3 169C-2 198 47 188 42 160C37 138 7 183 6 172" fill="none" stroke="#d9954f" stroke-width="2.3"/>
+    <rect x="-13" y="98" width="26" height="77" rx="5" fill="url(#wrap)" stroke="#141417" stroke-width="2"/>
+    <g stroke="#857262" stroke-width="1.5">
+      <path d="M-12 108l24 7M-12 119l24 7M-12 130l24 7M-12 141l24 7M-12 152l24 7M-12 163l24 7"/>
+    </g>
+    <rect x="-16" y="168" width="32" height="12" rx="4" fill="url(#wall)" stroke="#111114" stroke-width="2"/>
+    <path d="M-14 172H14" stroke="#ffb259" stroke-width="2"/>
+    <!-- A thick, scalloped padel frame with an open triangular throat. -->
+    <g transform="translate(8 6)" stroke="#121214" stroke-width="2">
+      <use xlink:href="#frame" fill="url(#wall)"/>
+    </g>
+    <use xlink:href="#frame" fill="url(#rim)" stroke="#743e21" stroke-width="2"/>
+    <path d="M-53-54Q-20-88 27-70M-53 40Q-46 60-19 85M18 88Q40 61 49 51" fill="none" stroke="#fff1cf" stroke-width="2.5" stroke-linecap="round"/>
+    <use xlink:href="#face" fill="url(#carbon)" stroke="#141415" stroke-width="5"/>
+    <use xlink:href="#face" fill="url(#weave)" stroke="#f7eee2" stroke-width="1.6"/>
+    <path d="M-53-22Q-49-59-8-63M-42 32Q-23 54 0 56Q23 54 42 32" stroke="#dc9148" stroke-width="3" fill="none"/>
+    <use xlink:href="#row" y="-35"/><use xlink:href="#wide" y="-18"/>
+    <use xlink:href="#row" y="-1"/><use xlink:href="#wide" y="16"/>
+    <use xlink:href="#hole" x="-17" y="-51"/><use xlink:href="#hole" y="-51"/><use xlink:href="#hole" x="17" y="-51"/>
+    <use xlink:href="#hole" x="-26" y="32"/><use xlink:href="#hole" x="-8.5" y="32"/>
+    <use xlink:href="#hole" x="8.5" y="32"/><use xlink:href="#hole" x="26" y="32"/>
+    <use xlink:href="#hole" y="46"/>
+    <path d="M-23 65Q0 77 23 65L0 94Z" fill="none" stroke="#141417" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="-15" y="101" width="30" height="10" rx="3" fill="url(#wall)" stroke="#141417" stroke-width="2"/>
+    <path d="M-14 106h28" stroke="#ffbe67" stroke-width="2"/>
+  </g>
+  <!-- Ball launches across the face. -->
+  <g fill="url(#flight)">
+    <path d="M35 21Q123 139 257 145L235 180Q90 130 35 21Z" opacity=".8"/>
+    <path d="M55 38Q132 132 244 140L239 153Q121 131 55 38Z"/>
+    <path d="M57 83Q154 161 251 177L246 187Q134 158 57 83Z"/>
+  </g>
+  <path d="M120 115Q164 145 241 159M155 114Q196 139 246 141" fill="none" stroke="#ffde9e" stroke-width="2"/>
+  <circle cx="221" cy="147" r="64" fill="url(#glow)"/>
+  <g fill="#e58c38">
+    <path d="M213 134l-29-54 21 24ZM235 121l25-57-8 40ZM267 136l39-20-24 19ZM256 201l12 28-17-20ZM201 179l-35 33 15-24ZM273 191l32 21-26-8Z"/>
+    <circle cx="287" cy="97" r="2"/><circle cx="260" cy="52" r="2.5"/><circle cx="151" cy="194" r="2.2"/>
+    <circle cx="277" cy="219" r="2"/><circle cx="122" cy="30" r="2"/><circle cx="43" cy="124" r="2.5"/>
+  </g>
+  <path d="M209 120l7 17 10-28-3 26 19-17-9 21 18 7-14 9-6 28-10-19-19 16 7-20-37-15 33 2-24-25 30 18Z" fill="#fff1be"/>
+  <g transform="translate(251 158) rotate(-23)">
+    <circle r="34" fill="url(#felt)" stroke="#ffde8a" stroke-width="2.5"/>
+    <use xlink:href="#seam" fill="none" stroke="#9e6128" stroke-width="5.5"/>
+    <use xlink:href="#seam" fill="none" stroke="#fffdf3" stroke-width="3.5"/>
+    <path d="M-33-4Q-28-29-5-33" stroke="#fffdf3" stroke-width="2.7" fill="none"/>
+  </g>
+  <g fill="#ffe5ab">
+    <use xlink:href="#spark" transform="translate(253 95) rotate(18)"/>
+    <use xlink:href="#spark" transform="translate(200 195) scale(.8)"/>
+    <use xlink:href="#spark" transform="translate(99 71) scale(.65)"/>
+  </g>
 </svg>

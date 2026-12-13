@@ -1,8 +1,100 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
-  <title id="title">Lesen</title>
-  <desc id="desc">Stilisiertes Buch-Icon im CI-Stil</desc>
-  <rect width="64" height="64" rx="14" fill="#faf8f4"/>
-  <path d="M16 18c0-2.2 1.8-4 4-4h12c3.5 0 6.7 1.4 9 3.7 2.3-2.3 5.5-3.7 9-3.7h-1c2.2 0 4 1.8 4 4v28c0 2.2-1.8 4-4 4H48c-2.7 0-5.3 1-7 2.8-1.7-1.8-4.3-2.8-7-2.8H20c-2.2 0-4-1.8-4-4V18z" fill="#2a2a2e"/>
-  <path d="M32 18v34" stroke="#c07b3a" stroke-width="2"/>
-  <path d="M22 24h7M22 29h7M22 34h7M35 24h7M35 29h7M35 34h7" stroke="#faf8f4" stroke-width="2" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 320 260" role="img" aria-labelledby="title">
+  <title id="title">Geöffnetes Buch mit auffliegenden Seiten</title>
+  <defs>
+    <radialGradient id="studio" cx=".49" cy=".52" r=".7">
+      <stop stop-color="#88522c"/><stop offset=".62" stop-color="#2a2a2e"/><stop offset="1" stop-color="#111114"/>
+    </radialGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fff5c3"/><stop offset=".23" stop-color="#ffbf65" stop-opacity=".85"/>
+      <stop offset=".61" stop-color="#e87b26" stop-opacity=".35"/><stop offset="1" stop-color="#c07b3a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shade"><stop stop-color="#09090b"/><stop offset="1" stop-color="#09090b" stop-opacity="0"/></radialGradient>
+    <linearGradient id="foil" x2="1" y2=".1">
+      <stop stop-color="#803e1c"/><stop offset=".25" stop-color="#eda350"/><stop offset=".5" stop-color="#fff2bb"/>
+      <stop offset=".77" stop-color="#d9954f"/><stop offset="1" stop-color="#8a5425"/>
+    </linearGradient>
+    <linearGradient id="cover" x2="0" y2="1">
+      <stop stop-color="#494548"/><stop offset=".5" stop-color="#2a2a2e"/><stop offset="1" stop-color="#151416"/>
+    </linearGradient>
+    <linearGradient id="block" x2=".95" y2=".2">
+      <stop stop-color="#bba48a"/><stop offset=".35" stop-color="#fff2db"/><stop offset=".7" stop-color="#e3c698"/><stop offset="1" stop-color="#704326"/>
+    </linearGradient>
+    <linearGradient id="paper" x2="1" y2=".15">
+      <stop stop-color="#f8d3a0"/><stop offset=".15" stop-color="#faf8f4"/><stop offset=".51" stop-color="#fffcf5"/>
+      <stop offset=".82" stop-color="#e4d7c5"/><stop offset="1" stop-color="#b07748"/>
+    </linearGradient>
+    <linearGradient id="turn" x1="0" y1=".5" x2="1" y2=".1">
+      <stop stop-color="#b46b32"/><stop offset=".27" stop-color="#f5c087"/><stop offset=".5" stop-color="#fffaf0"/>
+      <stop offset=".73" stop-color="#faf8f4"/><stop offset="1" stop-color="#ceae8d"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x2=".2" y2="1">
+      <stop stop-color="#713618"/><stop offset=".5" stop-color="#c07b3a"/><stop offset=".67" stop-color="#ffcb78"/><stop offset="1" stop-color="#a44d21"/>
+    </linearGradient>
+    <path id="star" d="M0-12Q1-1 9 0Q1 1 0 12Q-1 1-9 0Q-1-1 0-12Z"/>
+    <!-- From the spine to the outer edge, one bound signature. -->
+    <g id="leaves" stroke-linejoin="round">
+      <path d="M160 146Q112 103 58 124L20 199Q85 181 150 220L160 217Z" fill="url(#cover)" stroke="#0e0e0f" stroke-width="4"/>
+      <path d="M160 146Q112 103 58 124L20 194Q86 178 148 215L160 213Z" fill="#252327" stroke="url(#foil)" stroke-width="3"/>
+      <path d="M160 141Q108 107 62 126L31 177L30 190Q93 175 149 210L160 207Z" fill="url(#block)" stroke="#743e22" stroke-width="1.5"/>
+      <g fill="none" stroke="#996335" opacity=".8">
+        <path d="M32 182Q95 164 152 202M32 186Q94 168 150 206M56 185Q97 181 136 202"/>
+      </g>
+      <path d="M160 139Q117 101 57 115L29 179Q93 163 156 203L160 200Z" fill="url(#paper)" stroke="#a57754"/>
+      <path d="M160 139Q119 97 55 110L27 170Q100 154 157 199Z" fill="url(#paper)" stroke="#a57754"/>
+      <path d="M160 139Q122 96 65 101L40 162Q100 150 160 201Z" fill="url(#paper)" stroke="#95653e"/>
+      <path d="M160 139Q127 102 66 101" fill="none" stroke="#fff9d6" stroke-width="2"/>
+      <g stroke="#966843" stroke-width="1.4" fill="none" opacity=".52">
+        <path d="M74 118Q110 116 147 142M70 126Q111 123 143 147M67 134Q109 131 142 154"/>
+        <path d="M64 143Q106 140 142 163M61 151Q100 148 124 162"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="320" height="260" fill="url(#studio)"/>
+  <ellipse cx="160" cy="219" rx="149" ry="27" fill="url(#shade)"/>
+  <ellipse cx="160" cy="132" rx="149" ry="129" fill="url(#glow)"/>
+  <g fill="none" stroke="#eb9d4c" stroke-linecap="round">
+    <path d="M18 146Q4 44 156 55M71 100Q87 44 153 23M169 156Q267 101 288 23" opacity=".4"/>
+    <path d="M45 79Q78 48 124 54M206 116Q261 88 269 52" stroke-width="2"/>
+    <path d="M11 132Q14 111 23 105M85 65l15-3M281 99l15-13M46 97l10-6" stroke-width="2.5"/>
+  </g>
+  <g fill="#e69a4b">
+    <path d="M55 49l8-10 4 13-7 8ZM279 109l9-15 2 9-5 8ZM101 52l4-9 4 8-4 5Z"/>
+    <circle cx="236" cy="35" r="2"/><circle cx="276" cy="71" r="3"/><circle cx="126" cy="44" r="2"/>
+    <circle cx="30" cy="92" r="2.5"/><circle cx="195" cy="65" r="2.3"/><circle cx="297" cy="125" r="1.7"/>
+  </g>
+  <g fill="#ffefbc">
+    <use xlink:href="#star" transform="translate(82 41) rotate(15)"/>
+    <use xlink:href="#star" transform="translate(209 39) rotate(-8) scale(1.3)"/>
+    <use xlink:href="#star" transform="translate(286 82) scale(.8)"/>
+    <use xlink:href="#star" transform="translate(30 121) scale(.64)"/>
+  </g>
+  <path d="M139 207Q160 195 181 207L177 221Q160 232 143 221Z" fill="url(#foil)" stroke="#171519" stroke-width="3"/>
+  <use xlink:href="#leaves"/>
+  <use xlink:href="#leaves" transform="translate(320) scale(-1 1)"/>
+  <path d="M148 207Q160 202 172 207L171 219Q160 225 149 219Z" fill="#262428" stroke="#a97444" stroke-width="1.5"/>
+  <path d="M159 144L167 143L182 195Q196 202 212 235L198 231L193 244Q178 212 165 205Z" fill="url(#ribbon)" stroke="#703919"/>
+  <path d="M171 202Q187 213 193 232" fill="none" stroke="#ffd296" stroke-width="1.5"/>
+  <!-- Gutter shadows and curling, still-attached sheets. -->
+  <path d="M160 200Q119 149 63 148L84 113Q136 108 160 141Q192 104 242 116L255 149Q200 151 160 200Z" fill="#a76b3e" opacity=".31"/>
+  <path d="M160 199C145 156 110 137 63 143L71 88Q129 92 160 137Z" fill="url(#paper)" stroke="#ca9766"/>
+  <path d="M160 199C180 158 216 135 261 137L247 82Q184 96 160 137Z" fill="url(#turn)" stroke="#bb7d46"/>
+  <path d="M160 197Q180 123 248 119L236 69Q184 86 160 138Z" fill="url(#turn)" stroke="#b57f4e"/>
+  <path d="M160 197Q145 127 89 113L110 70Q149 77 161 136Z" fill="url(#paper)" stroke="#bd8c5b"/>
+  <path d="M159 197Q162 162 150 124C139 87 160 62 184 57Q180 83 198 101C169 123 164 160 159 197Z" fill="url(#turn)" stroke="#eac294"/>
+  <path d="M159 195Q161 143 145 106M165 172Q187 105 232 95M143 159Q119 116 83 112" fill="none" stroke="#fff4dd" stroke-width="2"/>
+  <!-- Loose pages above the book. -->
+  <g stroke="#f4b768" stroke-linejoin="round">
+    <path transform="translate(-9 -12)" d="M57 69Q89 61 113 86L91 109Q81 85 48 90Q60 82 57 69Z" fill="url(#turn)"/>
+    <path transform="translate(-9 -12)" d="M57 69Q62 80 48 90L70 85Q71 75 57 69Z" fill="url(#foil)"/>
+    <path transform="translate(6 -13)" d="M196 78C219 48 239 70 257 44Q260 66 250 83C233 102 217 75 196 78Z" fill="url(#paper)"/>
+    <path transform="translate(6 -13)" d="M239 58Q253 53 257 44Q253 64 241 71Z" fill="url(#foil)"/>
+    <path d="M112 21Q142 37 168 16Q169 27 177 43Q160 61 132 51Z" fill="url(#turn)"/>
+    <path d="M112 21Q131 27 141 35L132 51Q127 32 112 21Z" fill="url(#foil)"/>
+  </g>
+  <ellipse cx="160" cy="149" rx="34" ry="66" fill="url(#glow)" opacity=".68"/>
+  <g fill="#fff5ce">
+    <use xlink:href="#star" transform="translate(159 138) scale(1.4)"/>
+    <use xlink:href="#star" transform="translate(130 73) scale(.55)"/>
+    <use xlink:href="#star" transform="translate(211 112) scale(.65)"/>
+  </g>
 </svg>

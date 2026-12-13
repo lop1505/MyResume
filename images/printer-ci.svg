@@ -1,12 +1,114 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
-  <title id="title">3D-Druck</title>
-  <desc id="desc">Stilisiertes 3D-Drucker-Icon im CI-Stil</desc>
-  <rect width="64" height="64" rx="14" fill="#faf8f4"/>
-  <rect x="16" y="18" width="32" height="28" rx="3" fill="none" stroke="#2a2a2e" stroke-width="3"/>
-  <path d="M24 18V12h16v6" fill="none" stroke="#c07b3a" stroke-width="3" stroke-linecap="round"/>
-  <path d="M24 46v6h16v-6" fill="none" stroke="#c07b3a" stroke-width="3" stroke-linecap="round"/>
-  <path d="M22 26h20M32 26v8" stroke="#2a2a2e" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M28 38l4-7 4 7z" fill="#c07b3a"/>
-  <circle cx="22" cy="30" r="2" fill="#c07b3a"/>
-  <circle cx="42" cy="30" r="2" fill="#c07b3a"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 320 260" role="img" aria-labelledby="title">
+  <title id="title">3D-Drucker beim Drucken einer kleinen Ente</title>
+  <defs>
+    <radialGradient id="studio" cx=".54" cy=".5" r=".65">
+      <stop stop-color="#7f5030"/><stop offset=".58" stop-color="#2a2a2e"/><stop offset="1" stop-color="#111114"/>
+    </radialGradient>
+    <linearGradient id="steel">
+      <stop stop-color="#514f50"/><stop offset=".21" stop-color="#fffbf6"/><stop offset=".47" stop-color="#918e8b"/>
+      <stop offset=".67" stop-color="#28282a"/><stop offset="1" stop-color="#afaba3"/>
+    </linearGradient>
+    <linearGradient id="rail" x2="0" y2="1">
+      <stop stop-color="#575456"/><stop offset=".22" stop-color="#faf8f4"/><stop offset=".35" stop-color="#c1bdb9"/>
+      <stop offset=".82" stop-color="#363638"/><stop offset="1" stop-color="#131317"/>
+    </linearGradient>
+    <linearGradient id="ivory">
+      <stop stop-color="#c4bcb0"/><stop offset=".16" stop-color="#fffdf3"/><stop offset=".82" stop-color="#e0d9ce"/><stop offset="1" stop-color="#fffcf4"/>
+    </linearGradient>
+    <linearGradient id="smoke" x2=".28" y2="1">
+      <stop stop-color="#626268"/><stop offset=".38" stop-color="#38383d"/><stop offset="1" stop-color="#111114"/>
+    </linearGradient>
+    <linearGradient id="brass">
+      <stop stop-color="#873c14"/><stop offset=".19" stop-color="#d9954f"/><stop offset=".34" stop-color="#ffde9e"/>
+      <stop offset=".54" stop-color="#cf732f"/><stop offset=".84" stop-color="#8a481c"/><stop offset="1" stop-color="#f8ac52"/>
+    </linearGradient>
+    <radialGradient id="print" cx=".36" cy=".19" r=".91">
+      <stop stop-color="#ffde85"/><stop offset=".38" stop-color="#f9aa4a"/><stop offset=".78" stop-color="#c05b20"/><stop offset="1" stop-color="#773419"/>
+    </radialGradient>
+    <radialGradient id="heat">
+      <stop stop-color="#fff"/><stop offset=".1" stop-color="#fffaac"/><stop offset=".32" stop-color="#ffac46" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ff7f1f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow"><stop stop-color="#08080a"/><stop offset="1" stop-color="#08080a" stop-opacity="0"/></radialGradient>
+    <g id="post">
+      <rect x="-13" width="38" height="154" rx="4" fill="url(#smoke)" stroke="#0e0e0f" stroke-width="2"/>
+      <path d="M-12 2V154M21 1V154" stroke="#858181" stroke-width="2"/>
+      <rect x="-6" width="11" height="154" fill="url(#steel)"/>
+      <path d="M-6 2V154" stroke="#c1bbb6" stroke-width="2"/>
+      <path d="M-1 0V154" stroke="#161515" stroke-width="10" stroke-dasharray="1 3"/>
+      <path d="M12 0V154" stroke="#d9954f" stroke-width="3"/>
+    </g>
+    <path id="blade" d="M0 0Q-10-12-5-21Q0-23 8-20Q2-13 3-3Z" fill="url(#rail)" stroke="#1b1919"/>
+    <path id="duck" d="M112 154Q128 166 151 158L161 157C145 136 166 120 178 122C193 122 204 136 199 154L193 163Q207 186 177 194C145 201 104 188 112 154Z"/>
+    <pattern id="layers" width="120" height="3.5" patternUnits="userSpaceOnUse" patternTransform="rotate(5)">
+      <path d="M0 .6H120" stroke="#7f3b1a" stroke-width="1"/><path d="M0 2H120" stroke="#ffedbd" stroke-width=".8"/>
+    </pattern>
+  </defs>
+  <rect width="320" height="260" fill="url(#studio)"/>
+  <ellipse cx="169" cy="228" rx="156" ry="37" fill="url(#shadow)"/>
+  <g stroke="#c07b3a" stroke-width="1" opacity=".27">
+    <path d="M6 140l302 42M0 157l307 44M9 123l302 41M25 112l272 37M82 34l231 31"/>
+    <path d="M112 36V167M132 31V176M218 58V176M237 60V166" stroke-dasharray="5 6"/>
+  </g>
+  <use xlink:href="#post" transform="translate(60 15)"/>
+  <use xlink:href="#post" transform="translate(260 42)"/>
+  <!-- Filament inlet and paired linear guides. -->
+  <path d="M172 42C175 2 113 40 95-5" fill="none" stroke="#151416" stroke-width="9"/>
+  <path d="M170 41C172 3 114 40 95-5" fill="none" stroke="#e79744" stroke-width="4"/>
+  <path d="M217 54C248 13 303 23 287 105Q283 117 273 118" stroke="#100f11" fill="none" stroke-width="12"/>
+  <path d="M217 54C248 13 303 23 287 105Q283 117 273 118" stroke="#696566" fill="none" stroke-width="8" stroke-dasharray="4 4"/>
+  <rect x="268" y="108" width="12" height="19" rx="3" fill="url(#smoke)" stroke="#141414"/>
+  <g transform="matrix(1 .13 0 1 32 19)">
+    <rect width="251" height="43" rx="5" fill="url(#smoke)" stroke="#111114" stroke-width="2"/>
+    <rect y="3" width="250" height="11" fill="url(#rail)"/>
+    <rect y="29" width="250" height="11" fill="url(#rail)"/>
+    <path d="M0 20H245" stroke="#0e0e0f" stroke-width="7"/>
+    <path d="M0 20H245" stroke="#979592" stroke-width="4" stroke-dasharray="1.5 4"/>
+    <rect x="-6" y="-3" width="17" height="49" rx="3" fill="url(#ivory)" stroke="#252528"/>
+    <rect x="235" y="-3" width="17" height="49" rx="3" fill="url(#ivory)" stroke="#252528"/>
+  </g>
+  <!-- Build plate with copper heater, cut edges and registration grid. -->
+  <g stroke="#0e0e0f" stroke-width="2" stroke-linejoin="round">
+    <path d="M22 202L221 229L299 189V206L221 247L22 220Z" fill="url(#smoke)"/>
+    <path d="M22 211L221 238L299 197" fill="none" stroke="#ffbc68" stroke-width="3"/>
+    <path d="M17 195L222 223L303 181V193L222 236L17 207Z" fill="url(#brass)"/>
+    <path d="M17 195L98 153L303 181L222 223Z" fill="url(#smoke)" stroke="#e3dacf"/>
+    <path d="M222 224V236" stroke="#6b3315"/>
+  </g>
+  <g transform="matrix(1 .136 1 -.52 17 195)" fill="none" stroke="#dbd6d1" stroke-width="1">
+    <rect x="8" y="6" width="189" height="69" rx="3" stroke="#f8ad5a" stroke-width="2"/>
+    <path d="M20 6V75M40 6V75M60 6V75M80 6V75M100 6V75M120 6V75M140 6V75M160 6V75M180 6V75M8 20H197M8 40H197M8 60H197" opacity=".44"/>
+  </g>
+  <ellipse cx="159" cy="189" rx="83" ry="22" fill="url(#shadow)"/>
+  <ellipse cx="165" cy="171" rx="102" ry="74" fill="url(#heat)" opacity=".37"/>
+  <!-- Printed layers continue across the wing. -->
+  <use xlink:href="#duck" fill="url(#print)" stroke="#773b1c" stroke-width="2"/>
+  <path d="M123 166Q147 151 164 161C177 180 134 194 123 166Z" fill="url(#print)" stroke="#b65c24" stroke-width="1.6"/>
+  <use xlink:href="#duck" fill="url(#layers)" opacity=".5"/>
+  <path d="M112 154Q128 166 151 158L161 157M156 144Q158 125 178 122Q192 122 198 135" fill="none" stroke="#ffe79f" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M195 144L215 148Q214 156 194 156L190 152Z" fill="url(#ivory)" stroke="#843e16" stroke-width="1.8"/>
+  <path d="M192 151L213 149" stroke="#9e5922" stroke-width="1.3"/>
+  <circle cx="185" cy="141" r="4.7" fill="#171317"/><circle cx="186" cy="139" r="1.7" fill="#faf8f4"/>
+  <!-- Carriage, fan, heater block and exposed nozzle. -->
+  <g stroke="#171617" stroke-width="2" stroke-linejoin="round">
+    <path d="M122 28L143 17L234 29L215 40Z" fill="url(#ivory)"/>
+    <path d="M215 40L234 29V87L215 98Z" fill="url(#smoke)"/>
+    <path d="M122 28L215 40V98L122 86Z" fill="url(#ivory)"/>
+    <path d="M158 92L194 96V105L181 117H173L158 103Z" fill="url(#brass)"/>
+    <path d="M152 87L201 93V103L152 97Z" fill="url(#rail)"/>
+  </g>
+  <g transform="matrix(1 .13 0 1 166 63)">
+    <rect x="-36" y="-26" width="72" height="52" rx="6" fill="url(#smoke)" stroke="#1b191a" stroke-width="2"/>
+    <circle r="24" fill="#0e0e0f" stroke="#e9a759" stroke-width="2"/>
+    <use xlink:href="#blade"/><use xlink:href="#blade" transform="rotate(45)"/>
+    <use xlink:href="#blade" transform="rotate(90)"/><use xlink:href="#blade" transform="rotate(135)"/>
+    <use xlink:href="#blade" transform="rotate(180)"/><use xlink:href="#blade" transform="rotate(225)"/>
+    <use xlink:href="#blade" transform="rotate(270)"/><use xlink:href="#blade" transform="rotate(315)"/>
+    <circle r="7" fill="url(#brass)" stroke="#1b191a" stroke-width="2"/>
+    <path d="M-31-19v38M31-19v38" stroke="#141415" stroke-width="4" stroke-dasharray="4 4"/>
+  </g>
+  <circle cx="177" cy="121" r="25" fill="url(#heat)"/>
+  <path d="M177 115V124" stroke="#fff9cd" stroke-width="3"/>
+  <path d="M148 117l-18-8M151 127l-13 3M207 120l14-7M202 127l9 1" stroke="#ffbf64" stroke-width="2.5" stroke-linecap="round"/>
+  <g fill="#ffb452"><circle cx="124" cy="127" r="2"/><circle cx="223" cy="130" r="2.5"/><circle cx="142" cy="101" r="2"/><circle cx="102" cy="143" r="1.6"/></g>
 </svg>

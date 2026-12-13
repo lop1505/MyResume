@@ -11,7 +11,8 @@
   function updateUrl(lang) {
     const url = new URL(window.location.href);
     url.searchParams.set('lang', lang);
-    history.replaceState({}, '', url);
+    // Some browsers restrict history updates when opening the HTML directly.
+    if (url.protocol !== 'file:') history.replaceState({}, '', url);
   }
 
   function applyNodeTranslations(lang) {
@@ -55,16 +56,12 @@
     document.dispatchEvent(new CustomEvent('resume:lang-change', { detail: { lang } }));
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
-    const initialLang = getUrlLang() || defaultLang;
-    setLanguage(initialLang, false);
+  setLanguage(getUrlLang() || defaultLang, false);
 
-    document.querySelectorAll('[data-lang-toggle]').forEach((button) => {
-      button.addEventListener('click', () => {
-        const nextLang = button.getAttribute('data-lang-toggle');
-        if (!supported.includes(nextLang)) return;
-        setLanguage(nextLang, true);
-      });
+  document.querySelectorAll('[data-lang-toggle]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const nextLang = button.getAttribute('data-lang-toggle');
+      if (supported.includes(nextLang)) setLanguage(nextLang, true);
     });
   });
 })();

@@ -1,9 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
-  <title id="title">Fussball</title>
-  <desc id="desc">Stilisiertes Fussball-Icon im CI-Stil</desc>
-  <rect width="64" height="64" rx="14" fill="#faf8f4"/>
-  <circle cx="32" cy="32" r="20" fill="#2a2a2e"/>
-  <circle cx="32" cy="32" r="18" fill="none" stroke="#c07b3a" stroke-width="2"/>
-  <polygon points="32,22 38,26 36,33 28,33 26,26" fill="#faf8f4"/>
-  <path d="M32 22l-8-5M32 22l8-5M26 33l-7 4M38 33l7 4M28 33l-2 9M36 33l2 9" stroke="#faf8f4" stroke-width="2" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 320 260" role="img" aria-labelledby="title">
+  <title id="title">Fußball mit geschwungener Schussbahn</title>
+  <defs>
+    <radialGradient id="studio" cx=".62" cy=".4" r=".72">
+      <stop stop-color="#685047"/><stop offset=".54" stop-color="#2a2a2e"/><stop offset="1" stop-color="#111114"/>
+    </radialGradient>
+    <radialGradient id="flare">
+      <stop stop-color="#fff5c3"/><stop offset=".16" stop-color="#ffbf65" stop-opacity=".92"/>
+      <stop offset=".54" stop-color="#e87b26" stop-opacity=".37"/><stop offset="1" stop-color="#c07b3a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wake" x1="0" y1=".9" x2="1" y2=".45">
+      <stop stop-color="#8a5425" stop-opacity="0"/><stop offset=".28" stop-color="#c07b3a"/>
+      <stop offset=".6" stop-color="#ffb452"/><stop offset=".83" stop-color="#fff7d8"/><stop offset="1" stop-color="#d9954f"/>
+    </linearGradient>
+    <radialGradient id="leather" cx=".36" cy=".23" r=".8">
+      <stop stop-color="#fff"/><stop offset=".42" stop-color="#faf8f4"/><stop offset=".7" stop-color="#ccc6bd"/>
+      <stop offset=".93" stop-color="#75685e"/><stop offset="1" stop-color="#c07b3a"/>
+    </radialGradient>
+    <linearGradient id="patch" x2=".2" y2="1">
+      <stop stop-color="#505056"/><stop offset=".5" stop-color="#232327"/><stop offset="1" stop-color="#0e0e0f"/>
+    </linearGradient>
+    <radialGradient id="rim" cx=".53" cy=".46" r=".56">
+      <stop offset=".7" stop-color="#ffa44d" stop-opacity="0"/><stop offset=".91" stop-color="#ffad54" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#fff1bc"/>
+    </radialGradient>
+    <radialGradient id="glint"><stop stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <g id="panel" stroke-linejoin="round">
+      <path d="M0-28V-57M27-66Q44-61 55-46M17-80l2-2" stroke="#382f29" stroke-width="2.3" fill="none"/>
+      <path d="M2-31V-56M27-64Q43-59 52-46" stroke="#fff9ee" stroke-width="1.5" fill="none"/>
+      <path d="M0-57Q12-59 27-66Q24-74 17-80Q0-84-17-80Q-24-74-27-66Q-13-59 0-57Z" fill="url(#patch)" stroke="#141418" stroke-width="1.8"/>
+      <path d="M-23-67Q0-55 23-67" fill="none" stroke="#a9a39d" stroke-width="1" stroke-dasharray="2 2"/>
+      <path d="M-24-66Q-19-78-11-79" fill="none" stroke="#e1d7c8" stroke-opacity=".48"/>
+      <path d="M3-34V-53M29-62Q42-57 50-47" fill="none" stroke="#504641" stroke-width="1" stroke-dasharray="2 2" opacity=".55"/>
+    </g>
+    <path id="spark" d="M0-10 2-2 8 0 2 2 0 10-2 2-8 0-2-2Z"/>
+  </defs>
+  <rect width="320" height="260" fill="url(#studio)"/>
+  <g fill="none" stroke="#d9954f" opacity=".22">
+    <path d="M-12 77Q147 10 324 11M-8 87Q126 21 314 15M-7 99Q96 44 175 32"/>
+    <path d="M-5 245Q159 282 329 139M6 249Q186 277 328 152" stroke-dasharray="21 9 2 6"/>
+  </g>
+  <!-- The shot bends up from the left touchline. -->
+  <ellipse cx="136" cy="176" rx="162" ry="64" transform="rotate(-27 136 176)" fill="url(#flare)"/>
+  <g fill="url(#wake)">
+    <path d="M-5 100C4 219 79 206 168 75L216 158C90 244 6 236-5 100Z" opacity=".46"/>
+    <path d="M-5 108C16 228 114 137 161 81L170 105C111 166 4 238-5 108Z"/>
+    <path d="M-8 167C27 222 119 168 185 87L191 125C126 187 26 236-8 167Z"/>
+    <path d="M-15 203Q59 255 210 119L216 152Q56 263-15 203Z"/>
+    <path d="M18 224Q110 250 251 114L232 160Q116 248 18 224Z"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M3 141Q30 246 178 98M3 186Q59 258 214 123M51 235Q146 226 231 147" stroke="#f4a24e" stroke-width="2"/>
+    <path d="M45 211Q104 199 174 122M31 180Q74 189 146 117" stroke="#fff2bb" stroke-width="3"/>
+    <path d="M68 221Q123 211 205 135M19 157Q53 197 119 127" stroke="#fffefa" stroke-width="1.4"/>
+    <path d="M27 137l28-11M69 121l29-21M41 154l33-17M207 220l33-23M254 183l27-26" stroke="#d9954f" stroke-width="2.4"/>
+  </g>
+  <g fill="#f3a347">
+    <path d="M50 104l40-22-21 17ZM91 80l11-12-2 8ZM265 200l27-24-9 13ZM99 246l33-12-7 6ZM24 223l20 7-14-1Z"/>
+    <circle cx="23" cy="111" r="2"/><circle cx="86" cy="128" r="3"/><circle cx="216" cy="211" r="2"/>
+    <circle cx="276" cy="49" r="2.5"/><circle cx="106" cy="51" r="1.7"/><circle cx="164" cy="226" r="2.7"/>
+  </g>
+  <circle cx="190" cy="111" r="111" fill="url(#flare)"/>
+  <g transform="translate(192 111) rotate(17)">
+    <circle r="85" fill="url(#leather)" stroke="#151417" stroke-width="3"/>
+    <use xlink:href="#panel"/><use xlink:href="#panel" transform="rotate(72)"/>
+    <use xlink:href="#panel" transform="rotate(144)"/><use xlink:href="#panel" transform="rotate(216)"/>
+    <use xlink:href="#panel" transform="rotate(288)"/>
+    <path d="M0-30Q17-21 29-9L18 24Q0 27-18 24L-29-9Q-14-23 0-30Z" fill="url(#patch)" stroke="#111114" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M0-26 25-8 15 21Q0 23-15 21L-25-8Z" stroke="#888582" fill="none" stroke-dasharray="2 2" stroke-width="1"/>
+    <circle r="84.5" fill="url(#rim)"/>
+    <ellipse cx="-38" cy="-39" rx="50" ry="26" transform="rotate(-55 -38 -39)" fill="url(#glint)"/>
+    <path d="M-82-17A84 84 0 0 1-24-80M-71 46A84 84 0 0 0 17 82" fill="none" stroke="#fff6d8" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <path d="M52 236Q161 231 261 153Q182 234 52 236Z" fill="url(#wake)"/>
+  <path d="M110 211Q170 210 246 176Q190 209 110 211Z" fill="#ffb660"/>
+  <g fill="#fff2c9">
+    <use xlink:href="#spark" transform="translate(113 143) rotate(-23) scale(1.35)"/>
+    <use xlink:href="#spark" transform="translate(282 72) scale(.74)"/>
+    <circle cx="43" cy="146" r="1.5"/><circle cx="89" cy="113" r="1.7"/><circle cx="185" cy="222" r="2"/>
+  </g>
 </svg>
